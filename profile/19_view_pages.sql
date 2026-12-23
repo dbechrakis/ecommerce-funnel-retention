@@ -1,0 +1,1 @@
+select regexp_extract((select value.string_value from unnest(event_params) where key='page_location'), r'^https?://([^/?]+)') host, count(*) events, count(distinct user_pseudo_id) users, countif(event_name='purchase') purchases, countif(event_name='add_to_cart') carts from `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*` group by 1 order by 2 desc limit 12
