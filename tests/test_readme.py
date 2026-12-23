@@ -2,9 +2,9 @@
 
 import json
 import unittest
+from pathlib import Path
 
 from analysis.drivers import add, split_change
-from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
