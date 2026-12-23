@@ -1,5 +1,6 @@
 """Which step explains a change in the purchase rate."""
 
+from itertools import pairwise
 import math
 
 STEPS = ["visits", "product", "cart", "checkout", "payment", "purchase"]
@@ -7,7 +8,7 @@ STEPS = ["visits", "product", "cart", "checkout", "payment", "purchase"]
 
 def step_rates(counts: dict) -> list[float]:
     """Share of the visits at each step that go on to the next one."""
-    return [counts[b] / counts[a] for a, b in zip(STEPS, STEPS[1:])]
+    return [counts[b] / counts[a] for a, b in pairwise(STEPS)]
 
 
 def split_change(before: dict, after: dict) -> dict:
