@@ -1,2 +1,0 @@
-select event_date d, count(distinct user_pseudo_id) users, countif(event_name='view_item') v, countif(event_name='add_to_cart') c, countif(event_name='begin_checkout') b, countif(event_name='add_shipping_info') s, countif(event_name='add_payment_info') p, countif(event_name='purchase') o, countif(event_name='select_item') sel, countif(event_name='view_promotion') promo
-from `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*` group by 1 order by 1
