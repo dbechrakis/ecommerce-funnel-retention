@@ -1,3 +1,0 @@
-with t as (select ecommerce.transaction_id id, count(*) n, count(distinct user_pseudo_id) u, count(distinct (select value.int_value from unnest(event_params) where key = 'ga_session_id')) s, min(ecommerce.purchase_revenue_in_usd) lo, max(ecommerce.purchase_revenue_in_usd) hi, max(event_timestamp)-min(event_timestamp) gap
- from `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*` where event_name='purchase' and ecommerce.transaction_id != '(not set)' group by 1)
-select n events_per_id, count(*) ids, countif(u>1) many_users, countif(s>1) many_sessions, countif(lo!=hi) different_value, approx_quantiles(gap/1e6,4) gap_seconds from t group by 1 order by 1
