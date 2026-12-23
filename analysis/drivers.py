@@ -1,7 +1,7 @@
 """Which step explains a change in the purchase rate."""
 
-from itertools import pairwise
 import math
+from itertools import pairwise
 
 STEPS = ["visits", "product", "cart", "checkout", "payment", "purchase"]
 
