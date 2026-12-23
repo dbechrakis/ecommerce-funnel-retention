@@ -1,0 +1,78 @@
+version: 2
+models:
+  - name: fct_sessions
+    description: One row per visit. A visit is a visitor and a ga_session_id, because the id alone repeats between visitors.
+    columns:
+      - {name: session_id, description: Visitor id and GA4 session id., data_tests: [unique, not_null]}
+      - {name: visitor_id, description: GA4 cookie id. A person with two devices or a cleared cookie counts as two visitors., data_tests: [not_null]}
+      - {name: session_date, description: Day on which the visit started., data_tests: [not_null]}
+      - {name: visitor_type, description: "new for GA4 session number 1, else returning. It also counts visits before the sample starts.", data_tests: [{accepted_values: {arguments: {values: [new, returning]}}}]}
+      - {name: device, description: Device of the first event., data_tests: [{accepted_values: {arguments: {values: [desktop, mobile, tablet]}}}]}
+      - {name: first_channel, description: How the visitor first reached the shop. GA4 gives no channel for each visit in this sample., data_tests: [not_null]}
+      - {name: furthest_step, description: "0 visit, 1 product page, 2 cart, 3 checkout, 4 payment, 5 purchase.", data_tests: [{accepted_values: {arguments: {values: [0, 1, 2, 3, 4, 5], quote: false}}}]}
+  - name: fct_orders
+    description: One row per order, with repeated purchase events removed.
+    columns:
+      - {name: order_key, data_tests: [unique, not_null]}
+      - {name: session_id, data_tests: [{relationships: {arguments: {to: ref('fct_sessions'), field: session_id}}}]}
+  - name: mart_tracking_daily
+    description: Visits, checkout and purchase events recorded per day, with the days on which each part can be trusted.
+    columns:
+      - {name: day, data_tests: [unique, not_null]}
+  - name: mart_funnel_daily
+    description: Visits that reached each step by day, visitor type, device and first channel.
+  - name: mart_conversion
+    description: Purchase rate per segment with a 95% interval clustered by visitor.
+  - name: mart_return_weeks
+    description: Weekly return of each first-visit cohort. Weeks that not everyone could reach are left out.
+  - name: mart_return_by_first_visit
+    description: Return and later purchase within 28 days, by the furthest step of the first visit.
+
+unit_tests:
+  - name: a_visit_counts_for_the_steps_before_its_furthest
+    description: A purchase without a cart event still passes every step, and event order does not matter.
+    model: fct_sessions
+    given:
+      - input: ref('stg_events')
+        rows:
+          - {event_date: 2020-12-01, event_timestamp: 3, event_name: purchase, visitor_id: a, session_id: a-1, session_number: 2, device: mobile, first_source: google, first_medium: cpc}
+          - {event_date: 2020-12-01, event_timestamp: 1, event_name: page_view, visitor_id: a, session_id: a-1, session_number: 2, device: desktop, first_source: google, first_medium: cpc}
+          - {event_date: 2020-12-01, event_timestamp: 1, event_name: add_to_cart, visitor_id: b, session_id: b-1, session_number: 1, device: mobile, first_source: (direct), first_medium: (none)}
+          - {event_date: 2020-12-01, event_timestamp: 1, event_name: page_view, visitor_id: c, session_id: c-1, session_number: 1, device: mobile, first_source: <Other>, first_medium: referral}
+    expect:
+      rows:
+        - {session_id: a-1, visitor_type: returning, device: desktop, first_channel: Paid search, added_to_cart: false, furthest_step: 5}
+        - {session_id: b-1, visitor_type: new, device: mobile, first_channel: Direct, added_to_cart: true, furthest_step: 2}
+        - {session_id: c-1, visitor_type: new, device: mobile, first_channel: Other sites, added_to_cart: false, furthest_step: 0}
+  - name: a_repeated_purchase_event_is_one_order
+    model: fct_orders
+    given:
+      - input: ref('stg_events')
+        rows:
+          - {event_date: 2020-12-01, event_timestamp: 1, event_name: purchase, visitor_id: a, session_id: a-1, transaction_id: "7", revenue_usd: 20}
+          - {event_date: 2020-12-01, event_timestamp: 2, event_name: purchase, visitor_id: a, session_id: a-1, transaction_id: "7", revenue_usd: 20}
+          - {event_date: 2020-12-01, event_timestamp: 3, event_name: purchase, visitor_id: b, session_id: b-1, transaction_id: "7", revenue_usd: 5}
+          - {event_date: 2020-12-01, event_timestamp: 4, event_name: purchase, visitor_id: b, session_id: b-1, transaction_id: null, revenue_usd: 0}
+          - {event_date: 2020-12-01, event_timestamp: 5, event_name: page_view, visitor_id: b, session_id: b-1, transaction_id: null, revenue_usd: null}
+    expect:
+      rows:
+        - {order_key: a-7, purchase_events: 2, revenue_usd: 20}
+        - {order_key: b-7, purchase_events: 1, revenue_usd: 5}
+        - {order_key: b-event-4, purchase_events: 1, revenue_usd: 0}
+  - name: only_weeks_everyone_could_reach_are_kept
+    model: mart_return_weeks
+    overrides:
+      vars: {last_day: "2020-12-25"}
+    given:
+      - input: ref('fct_sessions')
+        rows:
+          - {session_id: a-1, visitor_id: a, session_date: 2020-12-07, is_first_visit: true}
+          - {session_id: a-2, visitor_id: a, session_date: 2020-12-07, is_first_visit: false}
+          - {session_id: a-3, visitor_id: a, session_date: 2020-12-14, is_first_visit: false}
+          - {session_id: b-1, visitor_id: b, session_date: 2020-12-09, is_first_visit: true}
+          - {session_id: b-2, visitor_id: b, session_date: 2020-12-17, is_first_visit: false}
+          - {session_id: b-3, visitor_id: b, session_date: 2020-12-25, is_first_visit: false}
+    expect:
+      rows:
+        - {cohort_week: 2020-12-07, weeks_later: 1, visitors: 2, returned: 1}
+        - {cohort_week: 2020-12-07, weeks_later: 2, visitors: 2, returned: 1}
