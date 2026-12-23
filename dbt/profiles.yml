@@ -1,0 +1,11 @@
+funnel:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('GCP_PROJECT', 'ecommerce-funnel-518607') }}"
+      dataset: "{{ env_var('DBT_DATASET', 'funnel_dev') }}"
+      location: US
+      threads: 6
+      maximum_bytes_billed: 20000000000
