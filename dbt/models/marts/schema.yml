@@ -53,12 +53,13 @@ unit_tests:
           - {event_date: 2020-12-01, event_timestamp: 2, event_name: purchase, visitor_id: a, session_id: a-1, transaction_id: "7", revenue_usd: 20}
           - {event_date: 2020-12-01, event_timestamp: 3, event_name: purchase, visitor_id: b, session_id: b-1, transaction_id: "7", revenue_usd: 5}
           - {event_date: 2020-12-01, event_timestamp: 4, event_name: purchase, visitor_id: b, session_id: b-1, transaction_id: null, revenue_usd: 0}
+          - {event_date: 2020-12-01, event_timestamp: 6, event_name: purchase, visitor_id: b, session_id: b-1, transaction_id: null, revenue_usd: 0}
           - {event_date: 2020-12-01, event_timestamp: 5, event_name: page_view, visitor_id: b, session_id: b-1, transaction_id: null, revenue_usd: null}
     expect:
       rows:
         - {order_key: a-7, purchase_events: 2, revenue_usd: 20}
         - {order_key: b-7, purchase_events: 1, revenue_usd: 5}
-        - {order_key: b-event-4, purchase_events: 1, revenue_usd: 0}
+        - {order_key: b-no-id-b-1-0, purchase_events: 2, revenue_usd: 0}
   - name: only_weeks_everyone_could_reach_are_kept
     model: mart_return_weeks
     overrides:

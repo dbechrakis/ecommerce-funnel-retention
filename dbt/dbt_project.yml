@@ -13,7 +13,7 @@ vars:
   last_day: "2021-01-31"
   # Orders carry an id and an amount on these days. See fct_orders.
   orders_from: "2020-11-12"
-  orders_to: "2021-01-24"
+  orders_to: "2021-01-25"
 
 models:
   funnel:
