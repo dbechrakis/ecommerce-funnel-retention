@@ -75,4 +75,6 @@ The findings and the tests need no Google account: `python -m analysis.findings 
 - Channels are the ones that first brought the visitor. The export does not give one for each visit.
 - First visits that stopped at the checkout return less often than those that stopped at the cart (13% against 36%). I found no explanation in the data. A cookie that changes around the checkout would do it.
 
-[MIT licence](LICENSE). Data: [Google's obfuscated GA4 sample](https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset). Not affiliated with Google.
+Data: [Google's obfuscated GA4 sample](https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset). Not affiliated with Google.
+
+Built by [Dimitris Bechrakis](https://github.com/dbechrakis) · [MIT licence](LICENSE)
