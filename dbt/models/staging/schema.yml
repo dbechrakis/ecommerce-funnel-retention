@@ -1,0 +1,26 @@
+version: 2
+models:
+  - name: stg_events
+    description: One row per GA4 event, with the nested fields the project needs pulled out.
+    columns:
+      - {name: event_date, description: Day of the event in the shop's time zone., data_tests: [not_null]}
+      - {name: event_timestamp, description: Microseconds since 1970 UTC.}
+      - {name: event_name, description: "GA4 event, for example view_item or purchase.", data_tests: [not_null]}
+      - {name: visitor_id, description: GA4 cookie id (user_pseudo_id)., data_tests: [not_null]}
+      - {name: session_id, description: Visitor id and ga_session_id. The second alone repeats between visitors., data_tests: [not_null]}
+      - {name: session_number, description: How many visits this cookie has made, this one included.}
+      - {name: device, description: "desktop, mobile or tablet."}
+      - {name: first_source, description: Source that first brought the visitor.}
+      - {name: first_medium, description: Medium that first brought the visitor.}
+      - {name: transaction_id, description: Order id. Empty where GA4 says (not set).}
+      - {name: revenue_usd, description: Order value in US dollars.}
+
+exposures:
+  - name: public_page
+    label: Where an online shop lost half its sales rate
+    type: analysis
+    maturity: high
+    url: https://dbechrakis.github.io/ecommerce-funnel-retention/
+    description: Funnel, tracking gaps and returning visitors, drawn from the tables below.
+    depends_on: [ref('mart_funnel_daily'), ref('mart_tracking_daily'), ref('mart_conversion'), ref('mart_return_weeks'), ref('mart_return_by_first_visit'), ref('fct_orders')]
+    owner: {name: Dimitris Bechrakis}

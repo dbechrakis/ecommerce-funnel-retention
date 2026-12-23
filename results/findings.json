@@ -1,0 +1,279 @@
+{
+ "all": {
+  "counts": [
+   {
+    "visits": 114734,
+    "product": 25901,
+    "cart": 9440,
+    "checkout": 4637,
+    "payment": 2916,
+    "purchase": 2162
+   },
+   {
+    "visits": 156371,
+    "product": 29843,
+    "cart": 6900,
+    "checkout": 2797,
+    "payment": 2036,
+    "purchase": 1463
+   }
+  ],
+  "before": 0.018844,
+  "after": 0.009356,
+  "change_interval": [
+   -0.012212,
+   -0.006807
+  ],
+  "parts": {
+   "product": {
+    "points": -0.002276,
+    "share_of_change": 0.239869,
+    "interval": [
+     -0.004021,
+     -0.000373
+    ]
+   },
+   "cart": {
+    "points": -0.006167,
+    "share_of_change": 0.649999,
+    "interval": [
+     -0.007871,
+     -0.004699
+    ]
+   },
+   "checkout": {
+    "points": -0.002603,
+    "share_of_change": 0.274345,
+    "interval": [
+     -0.003941,
+     -0.001215
+    ]
+   },
+   "payment": {
+    "points": 0.001982,
+    "share_of_change": -0.208944,
+    "interval": [
+     0.000659,
+     0.003227
+    ]
+   },
+   "purchase": {
+    "points": -0.000424,
+    "share_of_change": 0.044731,
+    "interval": [
+     -0.000932,
+     6e-05
+    ]
+   }
+  }
+ },
+ "new": {
+  "counts": [
+   {
+    "visits": 81926,
+    "product": 16874,
+    "cart": 5440,
+    "checkout": 2448,
+    "payment": 1109,
+    "purchase": 797
+   },
+   {
+    "visits": 119996,
+    "product": 21144,
+    "cart": 3770,
+    "checkout": 1294,
+    "payment": 821,
+    "purchase": 551
+   }
+  ],
+  "before": 0.009728,
+  "after": 0.004592,
+  "change_interval": [
+   -0.006566,
+   -0.003744
+  ],
+  "parts": {
+   "product": {
+    "points": -0.001068,
+    "share_of_change": 0.207869,
+    "interval": [
+     -0.002277,
+     0.000235
+    ]
+   },
+   "cart": {
+    "points": -0.004052,
+    "share_of_change": 0.788914,
+    "interval": [
+     -0.005362,
+     -0.0029
+    ]
+   },
+   "checkout": {
+    "points": -0.001853,
+    "share_of_change": 0.360739,
+    "interval": [
+     -0.002578,
+     -0.00099
+    ]
+   },
+   "payment": {
+    "points": 0.002305,
+    "share_of_change": -0.448667,
+    "interval": [
+     0.001211,
+     0.003214
+    ]
+   },
+   "purchase": {
+    "points": -0.000468,
+    "share_of_change": 0.091146,
+    "interval": [
+     -0.000807,
+     -0.000157
+    ]
+   }
+  }
+ },
+ "returning": {
+  "counts": [
+   {
+    "visits": 32808,
+    "product": 9027,
+    "cart": 4000,
+    "checkout": 2189,
+    "payment": 1807,
+    "purchase": 1365
+   },
+   {
+    "visits": 36375,
+    "product": 8699,
+    "cart": 3130,
+    "checkout": 1503,
+    "payment": 1215,
+    "purchase": 912
+   }
+  ],
+  "before": 0.041606,
+  "after": 0.025072,
+  "change_interval": [
+   -0.024112,
+   -0.008923
+  ],
+  "parts": {
+   "product": {
+    "points": -0.004577,
+    "share_of_change": 0.276855,
+    "interval": [
+     -0.007215,
+     -0.001775
+    ]
+   },
+   "cart": {
+    "points": -0.006798,
+    "share_of_change": 0.411171,
+    "interval": [
+     -0.008977,
+     -0.004587
+    ]
+   },
+   "checkout": {
+    "points": -0.004267,
+    "share_of_change": 0.258096,
+    "interval": [
+     -0.007665,
+     -0.000825
+    ]
+   },
+   "payment": {
+    "points": -0.000684,
+    "share_of_change": 0.041349,
+    "interval": [
+     -0.002409,
+     0.001094
+    ]
+   },
+   "purchase": {
+    "points": -0.000207,
+    "share_of_change": 0.012529,
+    "interval": [
+     -0.001741,
+     0.001239
+    ]
+   }
+  }
+ },
+ "mix": {
+  "visitor_type": {
+   "share_of_change": 0.147147,
+   "rates": {
+    "new": [
+     0.009728,
+     0.004592
+    ],
+    "returning": [
+     0.041606,
+     0.025072
+    ]
+   }
+  },
+  "device": {
+   "share_of_change": -0.000118,
+   "rates": {
+    "desktop": [
+     0.018742,
+     0.008862
+    ],
+    "mobile": [
+     0.019115,
+     0.009947
+    ],
+    "tablet": [
+     0.01664,
+     0.011631
+    ]
+   }
+  },
+  "first_channel": {
+   "share_of_change": 0.009104,
+   "rates": {
+    "Direct": [
+     0.017762,
+     0.009156
+    ],
+    "Hidden by Google": [
+     0.022241,
+     0.011205
+    ],
+    "Organic search": [
+     0.015924,
+     0.007597
+    ],
+    "Other sites": [
+     0.018147,
+     0.009696
+    ],
+    "Own site": [
+     0.028523,
+     0.014392
+    ],
+    "Paid search": [
+     0.014453,
+     0.006477
+    ]
+   }
+  }
+ },
+ "test_for_a_10_percent_lift": {
+  "purchase": {
+   "rate": 0.009356,
+   "visits_per_version": 174439,
+   "days": 96
+  },
+  "cart": {
+   "rate": 0.23121,
+   "visits_per_version": 5395,
+   "days": 16
+  }
+ }
+}
