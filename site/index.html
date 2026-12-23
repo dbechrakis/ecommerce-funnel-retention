@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where an online shop lost half its sales rate</title>
+<meta name="description" content="After 19 December half as many visits to Google's merchandise shop ended in a purchase. Most of the loss is one step: putting a product in the cart.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Where an online shop lost half its sales rate">
+<meta property="og:description" content="A funnel and retention analysis of 4.3 million Google Analytics events, in BigQuery and dbt.">
+<meta property="og:url" content="https://dbechrakis.github.io/ecommerce-funnel-retention/">
+<meta property="og:image" content="https://dbechrakis.github.io/ecommerce-funnel-retention/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band">
+  <p class="shop">Google Merchandise Store, November 2020 to January 2021</p>
+  <h1>After 19 December, half as many visits ended in a purchase</h1>
+  <div class="heads">
+    <p><strong id="h-before"></strong> of visits bought<br>26 November to 19 December</p>
+    <p><strong id="h-after"></strong> of visits bought<br>20 December to 31 January</p>
+  </div>
+  <p class="lead" id="lead"></p>
+</header>
+<main>
+  <section class="band" aria-labelledby="t-funnel">
+    <h2 id="t-funnel">How far visits got</h2>
+    <div class="controls">
+      <label>Visitors <select id="visitor_type"></select></label>
+      <label>Device <select id="device"></select></label>
+      <label>First came from <select id="first_channel"></select></label>
+    </div>
+    <p class="key"><span class="before">26 Nov to 19 Dec</span><span class="after">20 Dec to 31 Jan</span></p>
+    <div id="funnel"></div>
+    <p class="reading" id="reading" role="status"></p>
+    <p class="note">Bars show the share of all visits that got at least this far. A visit that paid counts for every step before it, even when the event of that step is missing, for example because the cart was filled on an earlier visit.</p>
+  </section>
+
+  <section class="band tint" aria-labelledby="t-parts">
+    <h2 id="t-parts">Which step explains the fall</h2>
+    <div id="parts"></div>
+    <p class="reading" id="who"></p>
+    <p class="note">Percentage points of the purchase rate. The parts add up to the whole change. Thin lines are 95% intervals from redrawing whole weeks. The date was chosen after seeing the weekly figures, but any split from 6 December to 6 January leaves the cart as the step with the largest loss. This says where visits were lost, not why. A shop busy before Christmas and quiet after it would look like this too.</p>
+  </section>
+
+  <section class="band" aria-labelledby="t-days">
+    <h2 id="t-days">Read the tracking before the trend</h2>
+    <p class="text">The shop did not record carts reliably until 26 November. A funnel over all three months would show almost no carts in November and blame the shop for a gap in the tracking. So the comparison above starts on the first day with every step recorded.</p>
+    <div id="days"></div>
+  </section>
+
+  <section class="band tint" aria-labelledby="t-return">
+    <h2 id="t-return">Who came back</h2>
+    <p class="text" id="return-text"></p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Return by week"><table id="cohorts"></table></div>
+    <p class="note">Each row is the visitors first seen in that week. A cell is the share seen again that many weeks later. A cell stays empty when some of them could not be observed that long. Visitors are cookies, so a person who changes device or clears cookies counts as someone new, and the true return is higher.</p>
+    <h3>What the first visit says about the next 28 days</h3>
+    <div class="scroll" tabindex="0" role="region" aria-label="First visit and later purchase"><table id="first"></table></div>
+    <p class="note">First visits from 26 November to 3 January. The low return after a stopped checkout is unexplained. The visitor's cookie may change around the checkout, so do not read it as lost interest.</p>
+  </section>
+
+  <section class="band" aria-labelledby="t-next">
+    <h2 id="t-next">What I would do next</h2>
+    <p class="text" id="next"></p>
+  </section>
+
+  <section class="band dark" aria-labelledby="t-how">
+    <h2 id="t-how">How the numbers are made</h2>
+    <ol class="steps">
+      <li><strong>Source</strong> Google's public Analytics 4 export, 4.3 million events in BigQuery. Google obfuscated it, so some values are hidden and totals do not always agree.</li>
+      <li><strong>Model</strong> dbt turns events into visits, orders, a daily funnel and weekly cohorts.</li>
+      <li><strong>Test</strong> dbt tests check that no visit or purchase is lost, and that the days used have complete tracking.</li>
+      <li><strong>Rebuild</strong> GitHub builds everything again each month and fails if a figure on this page changes.</li>
+    </ol>
+    <p><a class="button" href="dbt/">Open the dbt docs</a> <a href="https://github.com/dbechrakis/ecommerce-funnel-retention">Code and write-up on GitHub</a></p>
+  </section>
+</main>
+<footer class="band"><p>Not affiliated with Google. By <a href="https://github.com/dbechrakis">Dimitris Bechrakis</a>.</p></footer>
+<div id="tip" role="status" hidden></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
