@@ -23,6 +23,7 @@ Order ids and amounts have gaps too. They are used only from 12 November to 25 J
 - **No key is stored.** GitHub Actions signs in to Google Cloud with a short-lived token that works only for this repository.
 - **The results are checked against the warehouse.** Every pull request and a monthly run build all models again and fail if a committed figure changes. The figures quoted above are tested against the same files.
 - **It costs nothing.** It runs in the free BigQuery sandbox. Tables there expire after 60 days, which is why the monthly run exists.
+- **The dashboard reads one table,** `dash_funnel`, with a row per step for each day and segment. A dbt test checks that its totals are those of the funnel.
 - **Intervals respect the data.** Purchase rates treat the visitor as the unit, not the visit. The change between periods is resampled in whole weeks, because neighbouring days are alike.
 
 ## Run it

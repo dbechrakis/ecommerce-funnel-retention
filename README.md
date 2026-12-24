@@ -4,7 +4,7 @@
 
 **Where does an online shop lose its buyers, and who comes back?** 4.3 million Google Analytics 4 events from Google's merchandise shop, modelled with dbt in BigQuery.
 
-**[Open the interactive page](https://dbechrakis.github.io/ecommerce-funnel-retention/)** · [dbt docs](https://dbechrakis.github.io/ecommerce-funnel-retention/dbt/) · [Method and limits](DETAILS.md)
+**[Open the interactive page](https://dbechrakis.github.io/ecommerce-funnel-retention/)** · **[Looker Studio dashboard](https://datastudio.google.com/reporting/58253bc6-33f9-4881-b368-0d254b00c6e7)** · [dbt docs](https://dbechrakis.github.io/ecommerce-funnel-retention/dbt/) · [Method and limits](DETAILS.md)
 
 [![Purchase rate before and after 19 December](docs/page.png)](https://dbechrakis.github.io/ecommerce-funnel-retention/)
 
@@ -28,6 +28,12 @@ The table shows how many went on from the step before, and how many points of th
 
 **What I would do:** test the product page, and judge the test on carts. A 10% improvement then shows in about 3 weeks of traffic, against about 14 if it is judged on purchases.
 
+## The dashboard
+
+[![The dashboard: visits, purchases, purchase rate, and the share that went on from each step before and after 19 December](docs/dashboard.png)](https://datastudio.google.com/reporting/58253bc6-33f9-4881-b368-0d254b00c6e7)
+
+It runs in Looker Studio, now called Data Studio, on one dbt table. Filter it by date, visitor type, device or first channel. No account is needed.
+
 ## The trap in the data
 
 The shop did not record carts reliably before 26 November. A funnel over all three months blames the shop for a gap in its tracking. So the funnel uses only the days on which every step was recorded, and a dbt test checks each of them.
@@ -40,6 +46,7 @@ flowchart LR
     B --> C["Funnel, return,<br/>tracking tables"]
     C --> D["Findings<br/>with intervals"]
     D --> E["Public page"]
+    B --> F["Looker Studio<br/>dashboard"]
 ```
 
 - **The numbers cannot go stale.** Every pull request and a monthly run rebuild everything and fail if a published figure changes.
