@@ -1,4 +1,4 @@
-"""The figures quoted in the README must be the ones in results/."""
+"""The figures quoted in the README and in DETAILS.md must be the ones in results/."""
 
 import json
 import unittest
@@ -17,6 +17,7 @@ def rows(name):
 class Readme(unittest.TestCase):
     def setUp(self):
         self.text = " ".join((ROOT / "README.md").read_text().split())
+        self.details = " ".join((ROOT / "DETAILS.md").read_text().split())
         self.findings = json.loads((ROOT / "results" / "findings.json").read_text())
 
     def test_step_table(self):
@@ -52,12 +53,12 @@ class Readme(unittest.TestCase):
             share = kinds["returning"][field] / (kinds["returning"][field] + kinds["new"][field])
             self.assertIn(f"{share:.0%} of the {'visits' if field == 'visits' else 'visits with a purchase'}", self.text)
         weeks = [r for r in rows("return_weeks") if r["weeks_later"] == 1]
-        self.assertIn(f"{sum(r['returned'] for r in weeks) / sum(r['visitors'] for r in weeks):.1%} of new visitors", self.text)
+        self.assertIn(f"{sum(r['returned'] for r in weeks) / sum(r['visitors'] for r in weeks):.1%} of new visitors", self.details)
 
     def test_orders(self):
         orders = rows("orders")[0]
-        self.assertIn(f"{orders['orders']:,} orders", self.text)
-        self.assertIn(f"${orders['median_usd']:.0f}", self.text)
+        self.assertIn(f"{orders['orders']:,} orders", self.details)
+        self.assertIn(f"${orders['median_usd']:.0f}", self.details)
 
 
 if __name__ == "__main__":
