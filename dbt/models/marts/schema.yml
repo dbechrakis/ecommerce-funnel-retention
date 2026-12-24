@@ -21,6 +21,10 @@ models:
       - {name: day, data_tests: [unique, not_null]}
   - name: mart_funnel_daily
     description: Visits that reached each step by day, visitor type, device and first channel.
+  - name: dash_funnel
+    description: The table behind the Looker Studio dashboard. One row per step for each row of mart_funnel_daily. Share that went on is went_on over came_from, purchase rate is purchases over visits.
+    columns:
+      - {name: step, description: A step and its place in the order., data_tests: [not_null]}
   - name: mart_conversion
     description: Purchase rate per segment with a 95% interval clustered by visitor.
   - name: mart_return_weeks
